@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Alexandra Rivera Méndez | Mechanical Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0d1b2e;
+    --navy-mid: #1a2e47;
+    --navy-light: #243d5c;
+    --gold: #b8922a;
+    --gold-light: #d4aa4a;
+    --cream: #f5f1ea;
+    --cream-mid: #ede8df;
+    --text-dark: #1a1a1a;
+    --text-mid: #4a4a4a;
+    --text-muted: #7a7a7a;
+    --white: #ffffff;
+    --border: rgba(13,27,46,0.12);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    font-size: 16px;
+    color: var(--text-dark);
+    background: var(--cream);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(245,241,234,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--navy); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--navy);
+    color: var(--white);
+    padding-top: 60px;
+  }
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 5% 6rem 8%;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.03em;
+  }
+  .hero-bio {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 480px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+  .hero-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 3rem;
+  }
+  .hero-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .hero-contact-item:hover { color: var(--gold-light); }
+  .hero-contact-item svg {
+    width: 14px; height: 14px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.8rem;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+    align-self: flex-start;
+  }
+  .hero-cta:hover {
+    background: var(--gold);
+    color: var(--navy);
+  }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 6rem 8% 6rem 4%;
+    gap: 1.5rem;
+  }
+  .hero-stat {
+    text-align: right;
+    border-right: 2px solid var(--gold);
+    padding-right: 1.5rem;
+  }
+  .hero-stat-num {
+    font-family: var(--serif);
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-top: 0.25rem;
+  }
+  .hero-divider {
+    width: 1px;
+    height: 60px;
+    background: rgba(255,255,255,0.15);
+    align-self: flex-end;
+    margin-right: calc(1.5rem + 1px);
+  }
+
+  /* SECTION WRAPPER */
+  section {
+    padding: 5rem 8%;
+  }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 400;
+    color: var(--navy);
+    line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+
+  /* SKILLS */
+  #skills {
+    background: var(--white);
+  }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-card {
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    background: var(--cream);
+  }
+  .skill-card-title {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .skill-tag {
+    font-size: 0.78rem;
+    color: var(--navy);
+    background: var(--cream-mid);
+    border: 1px solid var(--border);
+    padding: 0.25rem 0.65rem;
+  }
+
+  /* EXPERIENCE */
+  #experience {
+    background: var(--navy);
+    color: var(--white);
+  }
+  #experience .section-title { color: var(--white); }
+
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .exp-item {
+    background: var(--navy);
+    padding: 2rem 2.5rem;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.2s;
+  }
+  .exp-item:hover { background: var(--navy-mid); }
+  .exp-org {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 0.4rem;
+  }
+  .exp-role {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+    line-height: 1.3;
+  }
+  .exp-period {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 1rem;
+  }
+  .exp-desc {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.75;
+  }
+
+  /* PROJECTS */
+  #projects {
+    background: var(--cream);
+  }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px;
+  }
+  .project-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .project-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(13,27,46,0.08);
+  }
+  .project-tag {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .project-tag::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .project-title {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+  .project-period {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+  .project-desc {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.75;
+    flex: 1;
+    margin-bottom: 1.5rem;
+  }
+  .project-results {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+  .project-result {
+    font-size: 0.82rem;
+    color: var(--navy);
+    font-weight: 500;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .project-result::before {
+    content: '→';
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 0.05em;
+  }
+
+  /* EDUCATION */
+  #education {
+    background: var(--white);
+  }
+  .edu-block {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .edu-degree {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+    line-height: 1.2;
+  }
+  .edu-uni {
+    font-size: 1rem;
+    color: var(--text-mid);
+    margin-bottom: 0.3rem;
+  }
+  .edu-detail {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+  .edu-certs {
+    margin-top: 1.5rem;
+  }
+  .edu-certs-title {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+  .cert-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .cert-list li {
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    padding-left: 1rem;
+    position: relative;
+  }
+  .cert-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+  .edu-gpa-card {
+    background: var(--navy);
+    color: var(--white);
+    padding: 2rem;
+    text-align: center;
+  }
+  .edu-gpa-num {
+    font-family: var(--serif);
+    font-size: 3.5rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .edu-gpa-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 6rem 8%;
+  }
+  #contact .section-label { justify-content: center; display: flex; }
+  #contact .section-title { color: var(--white); text-align: center; }
+  .contact-sub {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.6);
+    max-width: 500px;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.8);
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-link:hover {
+    border-color: var(--gold-light);
+    color: var(--gold-light);
+  }
+  .contact-link svg {
+    width: 14px; height: 14px; fill: currentColor;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #080f1a;
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    padding: 1.5rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 0 4%; }
+    .nav-links { gap: 1.25rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-text { padding: 5rem 6% 4rem; }
+    section { padding: 4rem 6%; }
+    .exp-grid { grid-template-columns: 1fr; }
+    .edu-block { grid-template-columns: 1fr; }
+    .edu-gpa-card { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Alexandra Rivera Méndez</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Mechanical Engineering Portfolio</p>
+    <h1 class="hero-name">Alexandra<br><em>Rivera Méndez</em></h1>
+    <p class="hero-title">Mechanical Engineering Student · UPRM</p>
+    <p class="hero-bio">
+      Space enthusiast and systems engineering intern with hands-on experience at L3Harris Technologies in aerospace testing, satellite mission analysis, and workflow optimization. Captain of DRACO Rocketry Team UPRM.
+    </p>
+    <div class="hero-contacts">
+      <a href="mailto:alexandra.rivera58@upr.edu" class="hero-contact-item">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        alexandra.rivera58@upr.edu
+      </a>
+      <a href="https://www.linkedin.com/in/alexandra-rivera-m" target="_blank" class="hero-contact-item">
+        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        linkedin.com/in/alexandra-rivera-m
+      </a>
+      <a href="tel:9394390426" class="hero-contact-item">
+        <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        (939) 439-0426
+      </a>
+    </div>
+    <a href="#projects" class="hero-cta">View Projects ↓</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat">
+      <div class="hero-stat-num">3.52</div>
+      <div class="hero-stat-label">GPA</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">95%</div>
+      <div class="hero-stat-label">Cost Reduction Achieved</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">39</div>
+      <div class="hero-stat-label">WEM Units Released</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">2×</div>
+      <div class="hero-stat-label">L3Harris Intern</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Capabilities</p>
+  <h2 class="section-title">Skills & Tools</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-title">Engineering Software</div>
+      <div class="skill-tags">
+        <span class="skill-tag">SolidWorks</span>
+        <span class="skill-tag">ANSYS Mechanical</span>
+        <span class="skill-tag">AGI STK</span>
+        <span class="skill-tag">GMAT</span>
+        <span class="skill-tag">OpenRocket</span>
+        <span class="skill-tag">CAMEO</span>
+        <span class="skill-tag">DOORS</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Programming & Data</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">MATLAB</span>
+        <span class="skill-tag">Script Automation</span>
+        <span class="skill-tag">Microsoft Suite</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Engineering Domains</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Orbital Mechanics</span>
+        <span class="skill-tag">FEA & CFD</span>
+        <span class="skill-tag">Systems Engineering</span>
+        <span class="skill-tag">MBSE</span>
+        <span class="skill-tag">Design for Manufacturing</span>
+        <span class="skill-tag">3D Scanning</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Lab & Testing</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Profilometry</span>
+        <span class="skill-tag">PIND Testing</span>
+        <span class="skill-tag">Keyence Imaging</span>
+        <span class="skill-tag">Mechanical Inspection</span>
+        <span class="skill-tag">ESD Handling</span>
+        <span class="skill-tag">Calibry 3D Scanner</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Certifications</div>
+      <div class="skill-tags">
+        <span class="skill-tag">AGI STK Level 1</span>
+        <span class="skill-tag">AGI STK Level 2</span>
+        <span class="skill-tag">Microsoft Specialist</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Languages</div>
+      <div class="skill-tags">
+        <span class="skill-tag">English (Fluent)</span>
+        <span class="skill-tag">Spanish (Native)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Career</p>
+  <h2 class="section-title">Experience</h2>
+  <div class="exp-grid">
+    <div class="exp-item">
+      <div class="exp-org">L3Harris Technologies · Palm Bay, FL</div>
+      <div class="exp-role">Systems Engineer Intern</div>
+      <div class="exp-period">Summer 2025</div>
+      <div class="exp-desc">Supported IRAD cost-reduction efforts by creating ATP/QTP documentation. Streamlined WEM rework process, releasing 39 units. Developed MBSE system-level requirements using CAMEO & DOORS. Assisted with profilometry, PIND testing, and Keyence imaging.</div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-org">L3Harris Technologies · Colorado Springs, CO</div>
+      <div class="exp-role">Systems Engineer Intern</div>
+      <div class="exp-period">Summer 2024</div>
+      <div class="exp-desc">Analyzed lighting constraints and vehicle configurations using GMAT scripts. Developed a comprehensive link budget for satellite communication. Contributed to the STK-to-GMAT transition, reducing company costs by over $50K.</div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-org">DRACO Rocketry Team UPRM · NASA USLI</div>
+      <div class="exp-role">Launch Vehicle Lead & Captain</div>
+      <div class="exp-period">May 2024 – Present</div>
+      <div class="exp-desc">Led design, FEA & CFD simulations, and manufacturing of all external rocket components. As Captain, managed competition milestones, conducted pre-flight inspections, and mentored team members.</div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-org">L3Harris Technologies (Part-Time)</div>
+      <div class="exp-role">Systems Engineer (Part-Time)</div>
+      <div class="exp-period">August 2024 – Present</div>
+      <div class="exp-desc">Strengthened STK knowledge, completing both Level 1 and Level 2 certifications. Deepened understanding of orbital mechanics and satellite mission planning.</div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-org">Human Centered Design Lab · UPRM</div>
+      <div class="exp-role">Volunteer</div>
+      <div class="exp-period">May 2024 – May 2025</div>
+      <div class="exp-desc">Operated the Calibry 3D scanner to evaluate CAD-to-manufacture discrepancies for FSAE vehicle parts. Researched and documented optimized scanning strategies.</div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-org">CRE – R&D Division · FSAE Team UPRM</div>
+      <div class="exp-role">Research Member</div>
+      <div class="exp-period">August 2023 – January 2024</div>
+      <div class="exp-desc">Conducted research on Electric FSAE vehicle battery requirements for ICE-to-EV conversion. Produced weekly progress reports and standardized operating procedures.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">Work</p>
+  <h2 class="section-title">Featured Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-tag">L3Harris · Summer 2025</div>
+      <div class="project-title">WEM Work Streamlining</div>
+      <div class="project-period">Wideband Element Module Rework Optimization</div>
+      <div class="project-desc">Streamlined the WEM rework process to reduce turnaround time and improve workflow consistency. Designed workflow tracking tools, created WOFT cards, trained new hires, and optimized task sequencing for parallel operations.</div>
+      <div class="project-results">
+        <div class="project-result">Released 39 WEM units</div>
+        <div class="project-result">Tripled weekly output (3 → 10–15 units)</div>
+        <div class="project-result">Standardized rework flow across the team</div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-tag">L3Harris · Summer 2025</div>
+      <div class="project-title">ATP/QTP Documentation</div>
+      <div class="project-period">DC Motor Cost Reduction Initiative</div>
+      <div class="project-desc">Analyzed test requirements for the DC motor of an unfurlable rib reflector satellite. Identified redundant test steps and streamlined procedures to align with required verification criteria, supporting IRAD cost-reduction goals.</div>
+      <div class="project-results">
+        <div class="project-result">95% cost reduction in DC motor production</div>
+        <div class="project-result">Unit cost reduced from ~$200K to ~$10K</div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-tag">DRACO Rocketry · May 2025 – Present</div>
+      <div class="project-title">Motor Mount Design</div>
+      <div class="project-period">NASA USLI Competition</div>
+      <div class="project-desc">Designed the first removable fin motor mount using 3D-printed components. Developed a decision matrix for material selection, modeled in SolidWorks, and validated with ANSYS stress and deformation simulations under flight load conditions.</div>
+      <div class="project-results">
+        <div class="project-result">Fins unaffected throughout manufacturing</div>
+        <div class="project-result">Motor protected through ignition, flight & recovery</div>
+        <div class="project-result">DFM principles reduced cost & improved reliability</div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-tag">L3Harris · Summer 2024</div>
+      <div class="project-title">GMAT Script — Angle Constraints</div>
+      <div class="project-period">Satellite Lighting & Mission Analysis</div>
+      <div class="project-desc">Evaluated how modified initial conditions affect lighting constraint availability for vehicle configurations. Generated six GMAT scenarios analyzing solar exclusion angle, minimum lighting requirements, pointing accuracy, and moon exclusion angle.</div>
+      <div class="project-results">
+        <div class="project-result">Delivered critical mission parameters to the team</div>
+        <div class="project-result">~$10K cost savings via STK-to-GMAT transition</div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-tag">L3Harris · Summer 2024</div>
+      <div class="project-title">GMAT Link Budget Script</div>
+      <div class="project-period">Satellite Communication Feasibility</div>
+      <div class="project-desc">Developed a GMAT script to construct a link budget ensuring feasibility of spacecraft-to-ground-station communications. Calculated losses and gains associated with each communication link segment.</div>
+      <div class="project-results">
+        <div class="project-result">Enabled validated satellite communication planning</div>
+        <div class="project-result">Contributed to >$50K transition savings</div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-tag">Human Centered Design Lab · 2024–2025</div>
+      <div class="project-title">3D Scanner — FSAE Parts</div>
+      <div class="project-period">CAD-to-Manufacture Discrepancy Analysis</div>
+      <div class="project-desc">Operated the Calibry 3D Scanner to evaluate dimensional discrepancies between CAD models and manufactured FSAE parts. Conducted comparative analysis between scanned data and 3D-printed structures. Researched and documented optimized scanning methodologies.</div>
+      <div class="project-results">
+        <div class="project-result">Improved dimensional inspection accuracy</div>
+        <div class="project-result">Reduced CAD-to-manufacturing mismatches</div>
+        <div class="project-result">Created documentation for future volunteers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label">Academic Background</p>
+  <h2 class="section-title">Education</h2>
+  <div class="edu-block">
+    <div>
+      <div class="edu-degree">Bachelor of Science<br>Mechanical Engineering</div>
+      <div class="edu-uni">University of Puerto Rico – Mayagüez</div>
+      <div class="edu-detail">Expected Graduation: June 2028</div>
+      <div class="edu-certs">
+        <div class="edu-certs-title">Certifications & Training</div>
+        <ul class="cert-list">
+          <li>AGI Systems Tool Kit (STK) — Level 1 & Level 2</li>
+          <li>Microsoft Specialist Certification</li>
+          <li>ESD and Hardware Handling</li>
+          <li>CAMEO & DOORS (MBSE Tooling)</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="edu-gpa-card">
+        <div class="edu-gpa-num">3.52</div>
+        <div class="edu-gpa-label">Cumulative GPA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Get in Touch</p>
+  <h2 class="section-title">Let's Connect</h2>
+  <p class="contact-sub">Seeking internships and co-ops in rocketry research, simulation, design analysis, or component testing. Open to opportunities starting Summer 2026.</p>
+  <div class="contact-links">
+    <a href="mailto:alexandra.rivera58@upr.edu" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      alexandra.rivera58@upr.edu
+    </a>
+    <a href="https://www.linkedin.com/in/alexandra-rivera-m" target="_blank" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+    <a href="tel:9394390426" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+      (939) 439-0426
+    </a>
+  </div>
+</section>
+
+<footer>
+  © 2025 Alexandra S. Rivera Méndez · Mechanical Engineering · UPRM
+</footer>
+
+</body>
+</html>
